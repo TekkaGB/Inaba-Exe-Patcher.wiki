@@ -38,3 +38,9 @@ For example, if you've defined a pattern that finds the address `1340` but the s
 Constants are named values that you can use in expatches for things like adding basic "configuration" to your mods or just to remove [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)#Unnamed_numerical_constants). Unlike variables these are not assigned space in memory, instead, they simply act as values that are found and replaced throughout your expatch file. They are also global and can be used before or after they're defined.
 
 To define a constant use `const constantName = value`. Here `value` does not have to be a valid value type, it is simply any text (there is no parsing done directly on it). To use a constant you simply put `{constantName}` anywhere in your file and it will be replaced with your value of `constantName` when the patch is applied.
+
+#### Scanning For Constants
+When defining a constant you can set the value as `scan(pattern)` and a signature scan will be performed, the address found will then be used as the constant's value. 
+
+For example, you could define the constant `const timePtr = scan(E8 ?? ?? ?? ?? A1 ?? ?? ?? ?? 8D 55 ?? 8B 0D ?? ?? ?? ??)`
+and then use that value as a replacement value if you wanted to replace an existing pointer with one that points to another existing variable or function.
