@@ -8,6 +8,8 @@ For integral values you can prefix them with `0x` to use hexadecimal representat
 - Unsigned Short - any whole number suffixed with us - `123us`
 - Long - any whole number suffixed with l - `123l`
 - Unsigned Long - any whole number suffixed with ul - `123ul`
+- Signed Byte - any whole number suffixed with sb - `123sb`
+- Unsigned Byte - any whole number suffixed with ub - `123ub`
 - Double - any decimal number with no suffix or any number suffixed with d - `12.3`, `12.3d`, `123d`
 - Float - any number suffixed with f - `12.3f`, `123f`
 - String - anything surrounded with `"`'s - `"I am a string"` (you can have unescaped `"`'s inside of strings unlike most languages)
