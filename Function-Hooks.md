@@ -50,6 +50,12 @@ Constants are named values that you can use in expatches for things like adding 
 To define a constant use `const constantName = value`. Here `value` does not have to be a valid value type, it is simply any text (there is no parsing done directly on it). 
 To use a constant similarly to variables you simply put `{constantName}` anywhere in your file.
 
+#### Scanning For Constants
+When defining a constant you can set the value as `scan(pattern)` and a signature scan will be performed, the address found will then be used as the constant's value. 
+
+For example, you could define the constant `const timePtr = scan(E8 ?? ?? ?? ?? A1 ?? ?? ?? ?? 8D 55 ?? 8B 0D ?? ?? ?? ??)`
+and then use that value in the assembly code `mov dword edx, [{timePtr} + 106]` if the address changes between versions of the game.
+
 ### Macros
 Included with expatches are a few macros that make writing assembly code a bit easier. These are used in a similar manner to constants and variables where you surround the function name in curly braces such as `{pushCaller}`. 
 - `{pushCaller}` pushes eax, ecx, edx in that order
