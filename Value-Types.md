@@ -13,3 +13,4 @@ For integral values you can prefix them with `0x` to use hexadecimal representat
 - Double - any decimal number with no suffix or any number suffixed with d - `12.3`, `12.3d`, `123d`
 - Float - any number suffixed with f - `12.3f`, `123f`
 - String - anything surrounded with `"`'s - `"I am a string"` (you can have unescaped `"`'s inside of strings unlike most languages)
+- Array Of Bytes - `bytes(xx yy zz)` where inside the brackets is a list of bytes in hexadecimal format - `bytes(90 AE F2 B6)`
