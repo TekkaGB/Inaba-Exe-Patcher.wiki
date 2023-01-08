@@ -34,6 +34,11 @@ You may want to replace something slightly away from a location, as such you can
 
 For example, if you've defined a pattern that finds the address `1340` but the stuff you actually want to replace is at `1337` you could have `offset = -3` inside of your replacement.
 
+### Indices
+If there are duplicates of what you are replacing and you either can't get a unique pattern for the one you want to replace or you want to replace multiple you can use indices. By adding `index = x, y, z` you can replace specific occurrences of your pattern or search. If you just want to replace every occurrence of it you can instead use `index = all`. If you do not define an index only the first occurrence will ever be replaced.
+
+For example, if you are trying to replace a string but there are 5 occurrences of it and you only want to change the 1st and 4th you could add `index = 1, 4` to your replacement.
+
 ### Constants
 Constants are named values that you can use in expatches for things like adding basic "configuration" to your mods or just to remove [magic numbers](https://en.wikipedia.org/wiki/Magic_number_(programming)#Unnamed_numerical_constants). Unlike variables these are not assigned space in memory, instead, they simply act as values that are found and replaced throughout your expatch file. They are also global and can be used before or after they're defined.
 
