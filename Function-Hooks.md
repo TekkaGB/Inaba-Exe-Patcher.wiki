@@ -21,6 +21,11 @@ Sometimes it is easier to scan for an address slightly away from where you want 
 
 For example, if you've defined a pattern that finds the address `1340` but the code you actually want is at `1337` you could have `offset = -3` inside of your patch.
 
+#### Indices
+If there are duplicates of what you are patching and you either can't get a unique pattern for the one you want to patch or you want to patch multiple you can use indices. By adding `index = x, y, z` you can patch specific occurrences of your pattern. If you just want to patch every occurrence of it you can instead use `index = all`. If you do not define an index only the first occurrence will ever be patched.
+
+For example, if you are trying to patch something that has 5 duplicate occurrences of it and you only want to change the 1st and 4th you could add `index = 1, 4` to your patch. Whilst indices do work with function hooks they were primarily designed for replacements, if you can avoid using them I recommend you do so.
+
 ### Execution Order
 There are three different ways you can hook into code, either having your new code execute before the existing, after the existing or completely replacing the existing. By default it will replace the existing, however, often you want one of the other options, to do so you can use `order = theOrder` where `theOrder` is either `before`, `after`, or `only`.
 
@@ -60,7 +65,16 @@ and then use that value in the assembly code `mov dword edx, [{timePtr} + 106]` 
 Included with expatches are a few macros that make writing assembly code a bit easier. These are used in a similar manner to constants and variables where you surround the function name in curly braces such as `{pushCaller}`. 
 - `{pushCaller}` pushes eax, ecx, edx in that order
 - `{popCaller}` pops edx, ecx, eax in that order
-- `{pushXmm}` pushes xmm0 to xmm7 to the stack (restore them using popXmm)
-- `{popXmm}` pops xmm7 to xmm0 back from the stack (use after pushing them with pushXmm)
+- `{pushXmm}` pushes xmm0 to xmm7 (0-15 for 64 bit) to the stack (restore them using popXmm)
+- `{popXmm}` pops xmm7 to xmm0 (15-0 for 64 bit) back from the stack (use after pushing them with pushXmm)
 - `{pushXmm2}` pushes a specfic xmm register to the stack (in this case xmm2)
 - `{popXmm2}` pops a specific xmm register back from the stack (in this case xmm2)
+- `{patchAddress}` the address of the start of the current patch including any offset (`{replacementAddress}` and this are interchangeable)
+- `{replacementAddress}` the address of the start of the current replacement including any offset (`{patchAddress}` and this are interchangeable)
+- `{jump address}` assembles an absolute jump to the specified address 
+   - Can use hex with `0x` prefix, or decimal as well as addition or subtraction 
+   - Can use `{jmp address}` instead of `{jump address}` (does the same thing, just a different way to type it)
+   - e.g. `{jump {patchAddress + 20}}`
+- `{call address}` assembles an absolute call to the specified address
+   - Can use hex with `0x` prefix, or decimal as well as addition or subtraction 
+   - e.g. `{call {patchAddress - 0x69}}`
